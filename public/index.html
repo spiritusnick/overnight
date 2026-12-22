@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight Markets</title>
+<meta name="description" content="Global markets and news while the US market is closed.">
+<meta name="theme-color" content="#141B3C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141B3C'/%3E%3Crect x='5' y='8' width='11' height='4' rx='2' fill='%23FFB547'/%3E%3Crect x='11' y='14' width='11' height='4' rx='2' fill='%23FFB547'/%3E%3Crect x='17' y='20' width='10' height='4' rx='2' fill='%23FFB547'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#wire">Skip to the news</a>
+<header class="top">
+  <h1 id="headline">Checking the markets</h1>
+  <p id="subline" class="sub"></p>
+  <p id="fetchError" class="error" hidden></p>
+</header>
+
+<main>
+  <section aria-labelledby="spy-h" class="spy">
+    <div id="spy"><h2 id="spy-h">SPY at the open</h2><p class="note">Loading the estimate.</p></div>
+  </section>
+
+  <section aria-labelledby="path-h" class="path">
+    <div class="path-head">
+      <h2 id="path-h">The trading day around the world</h2>
+      <p id="pathNote" class="note"></p>
+    </div>
+    <div id="sunpath" class="sunpath"></div>
+    <ul class="key" aria-label="Chart key">
+      <li><i class="sw now"></i>Trading now</li>
+      <li><i class="sw soon"></i>Still to open</li>
+      <li><i class="sw done"></i>Already closed</li>
+      <li><i class="sw ext"></i>US pre-market and after-hours</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="us-h" class="cross">
+    <h2 id="us-h">What it means for the US open</h2>
+    <p id="usNote" class="note"></p>
+    <div id="futures" class="futures"></div>
+    <div id="assets" class="assets"></div>
+  </section>
+
+  <div class="columns">
+    <section aria-labelledby="wire-h" class="col-wire" id="wire">
+      <h2 id="wire-h">News</h2>
+      <div class="filters">
+        <div id="newsFilters" class="chips" role="group" aria-label="Filter news by topic"></div>
+        <label class="search"><span class="vh">Search headlines</span><input id="newsSearch" type="search" placeholder="Search headlines" autocomplete="off"></label>
+      </div>
+      <ol id="news" class="wire"></ol>
+      <button id="moreNews" class="more" type="button" hidden>Show more headlines</button>
+    </section>
+
+    <div class="col-mid">
+      <section aria-labelledby="mov-h">
+        <h2 id="mov-h">Extended-hours movers</h2>
+        <p id="moversNote" class="note"></p>
+        <div id="movers" class="movers"></div>
+      </section>
+      <section aria-labelledby="watch-h">
+        <h2 id="watch-h">Your tickers</h2>
+        <form id="watchForm" class="watch-form">
+          <label class="search"><span class="vh">Add a ticker</span><input id="watchInput" placeholder="Add a ticker" autocomplete="off" autocapitalize="characters" maxlength="12"></label>
+          <button type="submit">Add</button>
+        </form>
+        <div id="watch"></div>
+      </section>
+      <section aria-labelledby="earn-h">
+        <h2 id="earn-h">Earnings</h2>
+        <div id="earnings"></div>
+      </section>
+    </div>
+
+    <div class="col-side">
+      <section aria-labelledby="cal-h">
+        <h2 id="cal-h">Economic calendar</h2>
+        <p class="note">High and medium impact, this week.</p>
+        <ol id="econ" class="econ"></ol>
+      </section>
+      <section aria-labelledby="mood-h">
+        <h2 id="mood-h">Mood</h2>
+        <div id="mood"></div>
+      </section>
+      <section aria-labelledby="fil-h">
+        <h2 id="fil-h">Company filings</h2>
+        <p class="note">SEC 8-K reports on earnings, deals, leadership changes, restatements and bankruptcies.</p>
+        <ol id="filings" class="plain"></ol>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <details id="sourcesBox">
+    <summary id="sourcesSummary">Sources</summary>
+    <p class="note">Free sources only. Quotes can be delayed, and session times don't account for holidays outside the US.</p>
+    <ul id="sources" class="sources"></ul>
+  </details>
+</footer>
+<div id="tip" class="tip" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

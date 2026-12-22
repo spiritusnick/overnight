@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Runtime state (estimates, scoreboard) and temp writes
+data/
+*.tmp
+
+# Secrets
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

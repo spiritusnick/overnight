@@ -1,0 +1,9 @@
+{
+  "name": "overnight",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Nick Bianco",
+  "description": "One page for what global markets and news are doing while the US market is closed.",
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs" }
+}
